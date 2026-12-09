@@ -1,0 +1,84 @@
+name: Sync Live X-APIKEY Catalog
+
+on:
+  schedule:
+    - cron: "45 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Capture previous model & pricing fingerprint
+        id: before
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          p = pathlib.Path("catalog/live_snapshot.json")
+          h = ""
+          if p.exists():
+              data = json.loads(p.read_text(encoding="utf-8"))
+              comparable = {
+                  "rates": data.get("rates"),
+                  "models": data.get("models"),
+                  "summary": data.get("summary"),
+                  "xvoice": data.get("xvoice"),
+                  "comfyui": data.get("comfyui"),
+                  "total_skus": (data.get("storefront") or {}).get("total_skus"),
+              }
+              h = hashlib.sha256(json.dumps(comparable, sort_keys=True).encode("utf-8")).hexdigest()
+          with open("$GITHUB_OUTPUT", "a", encoding="utf-8") as fh:
+              fh.write(f"hash={h}\n")
+          PY
+
+      - name: Sync live models, pricing, XVoice & storefront SKUs from x-apikey.com
+        env:
+          PYTHONUTF8: "1"
+        run: python3 scripts/sync_live_catalog.py
+
+      - name: Verify CLI live models output
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python3 scripts/xapikey_cli.py models --json > /tmp/models_check.json
+          python3 -c 'import json; d = json.load(open("/tmp/models_check.json", encoding="utf-8")); assert len(d["models"]) >= 15, d'
+
+      - name: Commit and push when models, prices, or manual dispatch changed
+        env:
+          BEFORE_HASH: ${{ steps.before.outputs.hash }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          AFTER_HASH=$(python3 - <<'PY'
+          import hashlib, json, pathlib
+          data = json.loads(pathlib.Path("catalog/live_snapshot.json").read_text(encoding="utf-8"))
+          comparable = {
+              "rates": data.get("rates"),
+              "models": data.get("models"),
+              "summary": data.get("summary"),
+              "xvoice": data.get("xvoice"),
+              "comfyui": data.get("comfyui"),
+              "total_skus": (data.get("storefront") or {}).get("total_skus"),
+          }
+          print(hashlib.sha256(json.dumps(comparable, sort_keys=True).encode("utf-8")).hexdigest())
+          PY
+          )
+          if [ "$BEFORE_HASH" != "$AFTER_HASH" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "$(git status --porcelain catalog/live_snapshot.json README.md)" ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add catalog/live_snapshot.json README.md
+              git commit -m "chore(catalog): sync live x-apikey.com models & pricing"
+              git push
+            fi
+          fi

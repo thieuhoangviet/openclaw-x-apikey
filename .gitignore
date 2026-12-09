@@ -1,0 +1,29 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Secrets & local configs (NEVER commit API keys)
+.env
+.env.*
+*.local
+*.local.*
+
+# Generated media outputs from CLI tests
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
