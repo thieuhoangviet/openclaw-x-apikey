@@ -128,7 +128,7 @@ See [`references/endpoints-and-integrations.md`](references/endpoints-and-integr
 > Auto-synchronized every 6 hours via [`.github/workflows/sync-live-catalog.yml`](.github/workflows/sync-live-catalog.yml) directly from `https://x-apikey.com/api/pricing` and `https://x-apikey.com/api/status`.
 
 <!-- LIVE_XAPIKEY_CATALOG_START -->
-**Live Sync (UTC):** `2026-12-13T09:25:23Z` · **Gateway Base URL:** `https://api.x-apikey.com/v1`  
+**Live Sync (UTC):** `2026-12-13T13:54:24Z` · **Gateway Base URL:** `https://api.x-apikey.com/v1`  
 **Billing Policy:** Self-serve Pay-As-You-Go starting from ~$1 USD (1 credit = 1,000 VND), no monthly lock-in, 100% auto-refund on upstream failure.  
 **Exchange Reference:** `1 credit = 1,000 VND` · `1 USD ≈ 26,000 VND`
 
@@ -137,12 +137,15 @@ See [`references/endpoints-and-integrations.md`](references/endpoints-and-integr
 | Model ID | Category | Vendor | Context | Input ($/1M) | Output ($/1M) | Cache Read ($/1M) | Input (VND/1M) | Output (VND/1M) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `deepseek-v4.1-flash-1017` | chat | DeepSeek | 1,048,576 | $0.0300 | $0.1200 | $0.0006 | 780 | 3,120 |
+| `deepseek-v4.1-flash-uncensored` | chat | DeepSeek | 1,048,576 | $0.4400 | $1.3200 | $0.0140 | 11,440 | 34,320 |
+| `glm-5.3-flash` | chat | Zhipu | 1,048,576 | $0.0600 | $0.2000 | $0.0012 | 1,560 | 5,200 |
 | `gpt-6-astra` | chat | OpenAI | 1,048,576 | $1.0000 | $5.0000 | $0.1000 | 26,000 | 130,000 |
 | `gpt-6-luna` | chat | OpenAI | 1,048,576 | $0.0100 | $0.0500 | $0.0010 | 260 | 1,300 |
 | `gpt-6.1-sol` | chat | OpenAI | 1,048,576 | $0.2000 | $1.0000 | $0.0100 | 5,200 | 26,000 |
 | `gpt-6.1-terra` | chat | OpenAI | 1,048,576 | $0.1000 | $0.5000 | $0.0050 | 2,600 | 13,000 |
 | `gpt-6.2-astra` | chat | OpenAI | 1,048,576 | $0.8000 | $4.0000 | $0.0400 | 20,800 | 104,000 |
 | `gpt-6.2-sol` | chat | OpenAI | 1,048,576 | $0.2000 | $1.0000 | $0.0100 | 5,200 | 26,000 |
+| `gpt-6.3-astra` | chat | OpenAI | 1,048,576 | $0.8000 | $4.0000 | $0.0400 | 20,800 | 104,000 |
 | `jev-1.13` | decision | Jev | 64,000 | $0.0420 | $0.0000 | $0.0000 | 1,092 | 0 |
 | `jev-1.14` | decision | Jev | 64,000 | $0.0420 | $0.0000 | $0.0000 | 1,092 | 0 |
 | `text-embedding-3-large` | embedding | OpenAI | 8,192 | $0.1000 | $0.0000 | $0.0000 | 2,600 | 0 |
@@ -162,10 +165,10 @@ See [`references/endpoints-and-integrations.md`](references/endpoints-and-integr
 
 ### Unified Multimodal Capabilities
 
-- **Total Active Models:** `18` (Recommended low-cost chat: `gpt-6-luna`, 4K image: `gpt-2.6-flare-4k`)
+- **Total Active Models:** `21` (Recommended low-cost chat: `gpt-6-luna`, 4K image: `gpt-2.6-flare-4k`)
 - **XVoice Studio (`studio` tier):** `$0.000243/credit (~6.32 VND/credit)` at `https://x-apikey.com/api/xvoice/tts` — enabled: `dialogue`, `dubbing`, `history`, `isolator`, `ivc`, `music`, `pronunciation_dictionaries`, `sfx`, `sts`, `stt`, `stt_realtime`, `tts`, `voice_changer`, `voice_design`, `voices`
 - **ComfyUI Cloud Proxy:** `https://api.x-apikey.com/v1/xcomfy` (`6` workflow bundles)
-- **Digital Storefront:** `727` active SKUs across `35` categories
+- **Digital Storefront:** `721` active SKUs across `35` categories
 <!-- LIVE_XAPIKEY_CATALOG_END -->
 
 ---
