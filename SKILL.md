@@ -20,6 +20,7 @@ Unified multimodal gateway skill for **OpenClaw**, **Claude Code**, **Cursor**, 
 - **Gateway Base URL:** `https://api.x-apikey.com/v1`
 - **Portal & Live Pricing:** `https://x-apikey.com`
 - **Billing Model:** Self-serve Pay-As-You-Go starting from `~$1 USD` (`1 credit = 1,000 VND`), no monthly lock-in, 100% auto-refund on upstream failure.
+- **Daily Free Token:** Daily check-in at `https://x-apikey.com/free-token` (solve Captcha) unlocks the daily free token quota for `deepseek-v4.1-flash-1017` and `hy4-flash`: **100 requests/day**, **3,000,000 tokens/model/day**, resets `00:00 UTC+7`; invite bonus `+50 requests` and `+2,000,000 tokens` per successful invite. Paste the auto-issued credential shown on that page into `XAPIKEY_API_KEY`.
 - **Zero Dependencies:** `scripts/xapikey_cli.py` uses pure Python 3.10+ standard library (`0` `pip install` packages required). Works with `python3` (Linux/macOS) or `python` (Windows).
 
 ## Authentication Setup
