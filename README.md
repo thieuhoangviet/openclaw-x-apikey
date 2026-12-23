@@ -130,7 +130,7 @@ See [`references/endpoints-and-integrations.md`](references/endpoints-and-integr
 > Auto-synchronized every 6 hours via [`.github/workflows/sync-live-catalog.yml`](.github/workflows/sync-live-catalog.yml) directly from `https://x-apikey.com/api/pricing` and `https://x-apikey.com/api/status`.
 
 <!-- LIVE_XAPIKEY_CATALOG_START -->
-**Live Sync (UTC):** `2026-12-23T09:25:22Z` · **Gateway Base URL:** `https://api.x-apikey.com/v1`  
+**Live Sync (UTC):** `2026-12-23T15:25:24Z` · **Gateway Base URL:** `https://api.x-apikey.com/v1`  
 **Billing Policy:** Self-serve Pay-As-You-Go starting from ~$1 USD (1 credit = 1,000 VND), no monthly lock-in, 100% auto-refund on upstream failure.  
 **Exchange Reference:** `1 credit = 1,000 VND` · `1 USD ≈ 26,000 VND`  
 **Daily Free Token:** Daily check-in at https://x-apikey.com/free-token unlocks quota for `deepseek-v4.1-flash-1017` & `hy4-flash` (100 requests/day, 3,000,000 tokens/model/day, resets 00:00 UTC+7; invite bonus +50 requests and +2,000,000 tokens per successful invite).
